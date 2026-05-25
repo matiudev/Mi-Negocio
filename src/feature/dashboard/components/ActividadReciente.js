@@ -37,7 +37,7 @@ const ActividadReciente = () => {
       <FlatList
         data={ventasPendientes}
         keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => <ListarVentas venta={item} />}
+        renderItem={({ item }) => <ListarVentas venta={item} mostrarPago={true} />}
         ListEmptyComponent={
           <CeroItems
             titulo="Sin ventas registradas"

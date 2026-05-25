@@ -61,21 +61,14 @@ const TarjetaRanking = ({ titulo, items, colors }) => (
   </View>
 );
 
-const TopRankings = ({ periodoSeleccionado, ventas = [] }) => {
+const TopRankings = ({ ventas = [] }) => {
   const { colors } = useTheme();
   const getProductoById = useProductosStore((state) => state.getProductoById);
   const getClienteById = useClientesStore((state) => state.getClienteById);
 
   const { topProductos, topClientes } = useMemo(() => {
-    const dias = parseInt(periodoSeleccionado);
-    const hoy = new Date();
-    const fechaLimite = new Date(hoy);
-    fechaLimite.setDate(hoy.getDate() - dias);
-
-    const ventasFiltradas = ventas.filter((v) => new Date(v.fecha) >= fechaLimite);
-
     const totalesProductos = {};
-    ventasFiltradas.forEach((v) => {
+    ventas.forEach((v) => {
       if (!totalesProductos[v.id_producto])
         totalesProductos[v.id_producto] = { id: v.id_producto, cantidad: 0 };
       totalesProductos[v.id_producto].cantidad += v.cantidad;
@@ -90,7 +83,7 @@ const TopRankings = ({ periodoSeleccionado, ventas = [] }) => {
       }));
 
     const totalesClientes = {};
-    ventasFiltradas.forEach((v) => {
+    ventas.forEach((v) => {
       if (!totalesClientes[v.id_cliente])
         totalesClientes[v.id_cliente] = { id: v.id_cliente, monto: 0 };
       totalesClientes[v.id_cliente].monto += v.monto;
@@ -105,7 +98,7 @@ const TopRankings = ({ periodoSeleccionado, ventas = [] }) => {
       }));
 
     return { topProductos, topClientes };
-  }, [ventas, periodoSeleccionado]);
+  }, [ventas]);
 
   return (
     <View style={{ marginTop: 20 }}>

@@ -6,12 +6,17 @@ import {
   TextInput,
   ActivityIndicator,
   Platform,
+  Modal,
 } from "react-native";
 import { useState } from "react";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useTheme } from "@/theme/useTheme";
 import { Campo } from "@/components/ui/CamposFormulario";
 import { useVentasStore } from "@/feature/ventas/useVentasStore";
+import { useClientesStore } from "@/feature/clientes/useClientesStore";
+import { useProductosStore } from "@/feature/productos/useProductosStore";
+import { ModalSelectorClientes } from "@/feature/clientes";
+import { ModalSelectorProductos } from "@/feature/productos";
 
 // ── Fila de selección (toca para abrir dropdown) ──────────────────────────────
 const FilaSelector = ({ label, Icon, valor, placeholder, onPress, colors }) => (
@@ -31,43 +36,86 @@ const FilaSelector = ({ label, Icon, valor, placeholder, onPress, colors }) => (
 );
 
 // ── Modal principal ───────────────────────────────────────────────────────────
-const ModalAgregarVenta = ({ onClose, onAbrirModalClientes, onAbrirModalProductos, clienteSeleccionado, productoSeleccionado }) => {
+const ModalAgregarVenta = ({
+  onClose,
+  // Props para modo agregar (gestionados externamente por el padre)
+  onAbrirModalClientes,
+  onAbrirModalProductos,
+  clienteSeleccionado: clienteExterno,
+  productoSeleccionado: productoExterno,
+  // Prop para modo edición
+  ventaInicial = null,
+}) => {
   const { colors } = useTheme();
+  const modoEdicion = ventaInicial !== null;
 
-  const [cantidad, setCantidad] = useState("");
-  const [fecha, setFecha] = useState(new Date());
+  // En modo edición los selectores se gestionan internamente
+  const getClienteById = useClientesStore((state) => state.getClienteById);
+  const getProductoById = useProductosStore((state) => state.getProductoById);
+
+  const [clienteInterno, setClienteInterno] = useState(
+    modoEdicion ? (getClienteById(ventaInicial.id_cliente) ?? null) : null
+  );
+  const [productoInterno, setProductoInterno] = useState(
+    modoEdicion ? (getProductoById(ventaInicial.id_producto) ?? null) : null
+  );
+  const [modalClientesVisible, setModalClientesVisible] = useState(false);
+  const [modalProductosVisible, setModalProductosVisible] = useState(false);
+
+  const clienteActivo = modoEdicion ? clienteInterno : clienteExterno;
+  const productoActivo = modoEdicion ? productoInterno : productoExterno;
+
+  const handleAbrirClientes = modoEdicion
+    ? () => setModalClientesVisible(true)
+    : onAbrirModalClientes;
+  const handleAbrirProductos = modoEdicion
+    ? () => setModalProductosVisible(true)
+    : onAbrirModalProductos;
+
+  const [cantidad, setCantidad] = useState(
+    modoEdicion ? ventaInicial.cantidad.toString() : ""
+  );
+  const [fecha, setFecha] = useState(
+    modoEdicion ? new Date(ventaInicial.fecha) : new Date()
+  );
   const [loading, setLoading] = useState(false);
-
   const [showDatePicker, setShowDatePicker] = useState(false);
 
-  // Monto calculado en tiempo real
   const monto =
-    productoSeleccionado && cantidad
-      ? parseFloat(productoSeleccionado.precio) * parseFloat(cantidad) || 0
+    productoActivo && cantidad
+      ? parseFloat(productoActivo.precio) * parseFloat(cantidad) || 0
       : null;
 
   const handleGuardar = () => {
-    if (!clienteSeleccionado || !productoSeleccionado || !cantidad.trim())
-      return;
+    if (!clienteActivo || !productoActivo || !cantidad.trim()) return;
 
     setLoading(true);
 
-    const venta = {
-      id: Date.now().toString(),
-      id_cliente: clienteSeleccionado.id,
-      id_producto: productoSeleccionado.id,
-      fecha: fecha.toISOString(),
-      monto: monto,
-      cantidad: parseFloat(cantidad),
-      pagado: false,
-    };
-
-    useVentasStore.getState().addVenta(venta);
+    if (modoEdicion) {
+      useVentasStore.getState().editVenta(ventaInicial.id, {
+        id_cliente: clienteActivo.id,
+        id_producto: productoActivo.id,
+        cantidad: parseFloat(cantidad),
+        fecha: fecha.toISOString(),
+        monto: parseFloat(productoActivo.precio) * parseFloat(cantidad),
+      });
+    } else {
+      const venta = {
+        id: Date.now().toString(),
+        id_cliente: clienteActivo.id,
+        id_producto: productoActivo.id,
+        fecha: fecha.toISOString(),
+        monto: monto,
+        cantidad: parseFloat(cantidad),
+        pagado: false,
+      };
+      useVentasStore.getState().addVenta(venta);
+    }
     onClose();
   };
 
   const formularioValido =
-    clienteSeleccionado && productoSeleccionado && cantidad.trim() !== "";
+    clienteActivo && productoActivo && cantidad.trim() !== "";
 
   return (
     <View
@@ -93,7 +141,7 @@ const ModalAgregarVenta = ({ onClose, onAbrirModalClientes, onAbrirModalProducto
             className="text-xl font-semibold"
             style={{ color: colors.text }}
           >
-            Nueva Venta
+            {modoEdicion ? "Editar Venta" : "Nueva Venta"}
           </Text>
           <TouchableOpacity onPress={onClose}>
             <X color={colors.text} size={22} />
@@ -104,9 +152,9 @@ const ModalAgregarVenta = ({ onClose, onAbrirModalClientes, onAbrirModalProducto
         <FilaSelector
           label="Cliente"
           Icon={User}
-          valor={clienteSeleccionado?.nombre}
+          valor={clienteActivo?.nombre}
           placeholder="Seleccionar cliente"
-          onPress={onAbrirModalClientes}
+          onPress={handleAbrirClientes}
           colors={colors}
         />
 
@@ -114,9 +162,9 @@ const ModalAgregarVenta = ({ onClose, onAbrirModalClientes, onAbrirModalProducto
         <FilaSelector
           label="Producto"
           Icon={Package}
-          valor={productoSeleccionado?.nombre}
+          valor={productoActivo?.nombre}
           placeholder="Seleccionar producto"
-          onPress={onAbrirModalProductos}
+          onPress={handleAbrirProductos}
           colors={colors}
         />
 
@@ -187,6 +235,30 @@ const ModalAgregarVenta = ({ onClose, onAbrirModalClientes, onAbrirModalProducto
           )}
         </TouchableOpacity>
       </View>
+
+      {/* Selectores internos (solo modo edición) */}
+      {modoEdicion && (
+        <>
+          <ModalSelectorClientes
+            visible={modalClientesVisible}
+            onClose={() => setModalClientesVisible(false)}
+            onSelect={(item) => {
+              setClienteInterno(item);
+              setModalClientesVisible(false);
+            }}
+            colors={colors}
+          />
+          <ModalSelectorProductos
+            visible={modalProductosVisible}
+            onClose={() => setModalProductosVisible(false)}
+            onSelect={(item) => {
+              setProductoInterno(item);
+              setModalProductosVisible(false);
+            }}
+            colors={colors}
+          />
+        </>
+      )}
     </View>
   );
 };

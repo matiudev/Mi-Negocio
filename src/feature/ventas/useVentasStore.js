@@ -19,6 +19,11 @@ export const useVentasStore = create(
       addVenta: (venta) =>
         set((state) => ({ ventas: [...state.ventas, venta] })),
 
+      editVenta: (id, datos) =>
+        set((state) => ({
+          ventas: state.ventas.map((v) => v.id === id ? { ...v, ...datos } : v),
+        })),
+
       removeVenta: (id) =>
         set((state) => ({
           ventas: state.ventas.filter((v) => v.id !== id),

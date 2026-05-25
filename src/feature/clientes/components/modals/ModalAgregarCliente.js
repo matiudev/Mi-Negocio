@@ -11,20 +11,21 @@ import { useTheme } from "@/theme/useTheme";
 import { Campo } from "@/components/ui/CamposFormulario";
 import { useClientesStore } from "@/feature/clientes/useClientesStore";
 
-const ModalAgregarCliente = ({ onClose }) => {
+const ModalAgregarCliente = ({ onClose, clienteInicial = null }) => {
   const { colors } = useTheme();
+  const modoEdicion = clienteInicial !== null;
 
-  const [nombre, setNombre] = useState("");
+  const [nombre, setNombre] = useState(clienteInicial?.nombre ?? "");
   const [loading, setLoading] = useState(false);
 
   const handleGuardar = () => {
-    if (!nombre.trim()) {
-      return;
+    if (!nombre.trim()) return;
+
+    if (modoEdicion) {
+      useClientesStore.getState().editCliente(clienteInicial.id, { nombre });
+    } else {
+      useClientesStore.getState().addCliente({ nombre });
     }
-
-    const cliente = { nombre: nombre };
-
-    useClientesStore.getState().addCliente(cliente);
     onClose();
   };
 
@@ -74,7 +75,7 @@ const ModalAgregarCliente = ({ onClose }) => {
             className="text-xl font-semibold"
             style={{ color: colors.text }}
           >
-            Nuevo Cliente
+            {modoEdicion ? "Editar Cliente" : "Nuevo Cliente"}
           </Text>
           <TouchableOpacity onPress={onClose}>
             <X color={colors.text} size={22} />

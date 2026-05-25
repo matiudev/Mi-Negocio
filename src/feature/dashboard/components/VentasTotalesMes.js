@@ -36,7 +36,7 @@ const VentasTotalesMes = () => {
           className="text-xs tracking-widest"
           style={{ color: colors.textSecondary }}
         >
-          {ventas.length} VENTAS TOTALES
+          {ventasMes.length} VENTAS TOTALES
         </Text>
         <Text className="text-5xl font-semibold" style={{ color: colors.text }}>
           ${total.toLocaleString()}

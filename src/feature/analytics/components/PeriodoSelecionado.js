@@ -12,27 +12,27 @@ const PeriodoSelecionado = ({
       className="flex-row justify-around py-2 px-2 rounded-lg"
       style={{ backgroundColor: colors.cardSecondary }}
     >
-      <TouchableOpacity onPress={() => setPeriodoSeleccionado("30")} className="py-2 px-3 rounded-xl" style={{backgroundColor: periodoSeleccionado === "30" ? colors.card : colors.cardSecondary}}>
+      <TouchableOpacity onPress={() => setPeriodoSeleccionado("mes")} className="py-2 px-3 rounded-xl" style={{backgroundColor: periodoSeleccionado === "mes" ? colors.card : colors.cardSecondary}}>
         <Text
         className="text-sm font-semibold"
           style={{
             color:
-              periodoSeleccionado === "30" ? colors.text : colors.textSecondary,
+              periodoSeleccionado === "mes" ? colors.text : colors.textSecondary,
           }}
         >
-          Últimos 30 días
+          Este mes
         </Text>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => setPeriodoSeleccionado("7")} className="py-2 px-3 rounded-xl" style={{backgroundColor: periodoSeleccionado === "7" ? colors.card : colors.cardSecondary}}>
+      <TouchableOpacity onPress={() => setPeriodoSeleccionado("semana")} className="py-2 px-3 rounded-xl" style={{backgroundColor: periodoSeleccionado === "semana" ? colors.card : colors.cardSecondary}}>
         <Text
         className="text-sm font-semibold"
           style={{
             color:
-              periodoSeleccionado === "7" ? colors.text : colors.textSecondary,
+              periodoSeleccionado === "semana" ? colors.text : colors.textSecondary,
           }}
         >
-          Últimos 7 días
+          Esta semana
         </Text>
       </TouchableOpacity>
 

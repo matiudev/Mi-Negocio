@@ -23,51 +23,36 @@ const GraficoVentas = ({ periodoSeleccionado, ventas }) => {
   const chartWidth = SCREEN_WIDTH - HORIZONTAL_PADDING - Y_AXIS_WIDTH;
 
   const { datosGrafico, maxValor } = useMemo(() => {
-    const dias = parseInt(periodoSeleccionado);
     const hoy = new Date();
+    let slots = [];
 
-    // Fecha límite
-    const fechaLimite = new Date(hoy);
-    if (dias === 7) {
-      const diaSemana = hoy.getDay();
-      const diasDesdeElLunes = diaSemana === 0 ? 6 : diaSemana - 1;
-      fechaLimite.setDate(hoy.getDate() - diasDesdeElLunes);
-      fechaLimite.setHours(0, 0, 0, 0);
+    if (periodoSeleccionado === "semana") {
+      const diasDesdeElLunes = hoy.getDay() === 0 ? 6 : hoy.getDay() - 1;
+      const lunes = new Date(hoy);
+      lunes.setDate(hoy.getDate() - diasDesdeElLunes);
+      lunes.setHours(0, 0, 0, 0);
+      const diasSemana = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+      slots = Array.from({ length: 7 }, (_, i) => {
+        const fecha = new Date(lunes);
+        fecha.setDate(lunes.getDate() + i);
+        return { key: toLocalKey(fecha), label: diasSemana[i] };
+      });
     } else {
-      fechaLimite.setDate(hoy.getDate() - dias);
-      fechaLimite.setHours(0, 0, 0, 0);
+      const primerDia = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+      const diasEnMes = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0).getDate();
+      slots = Array.from({ length: diasEnMes }, (_, i) => {
+        const fecha = new Date(primerDia);
+        fecha.setDate(1 + i);
+        const label = (i + 1) % 5 === 1 ? `${i + 1}` : "";
+        return { key: toLocalKey(fecha), label };
+      });
     }
-
-    // Slots
-    const slots = Array.from({ length: dias }, (_, i) => {
-      const fecha = new Date(hoy);
-      if (dias === 7) {
-        const diaSemana = hoy.getDay();
-        const diasDesdeElLunes = diaSemana === 0 ? 6 : diaSemana - 1;
-        fecha.setDate(hoy.getDate() - diasDesdeElLunes + i);
-      } else {
-        fecha.setDate(hoy.getDate() - (dias - 1 - i));
-      }
-
-      const key = toLocalKey(fecha);
-      const label =
-        dias === 7
-          ? ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"][i]
-          : (() => {
-              const desdeFin = dias - 1 - i;
-              return desdeFin % 5 === 0
-                ? `${fecha.getDate()}/${fecha.getMonth() + 1}`
-                : "";
-            })();
-
-      return { key, label };
-    });
 
     // Totales por día
     const totalesPorDia = {};
     ventas.forEach((v) => {
-      if (new Date(v.fecha) >= fechaLimite) {
-        const key = toLocalKey(v.fecha);
+      const key = toLocalKey(v.fecha);
+      if (slots.some((s) => s.key === key)) {
         totalesPorDia[key] = (totalesPorDia[key] || 0) + v.monto;
       }
     });
@@ -83,9 +68,8 @@ const GraficoVentas = ({ periodoSeleccionado, ventas }) => {
     return { datosGrafico, maxValor };
   }, [ventas, periodoSeleccionado, chartWidth, colors]);
 
-  const dias = parseInt(periodoSeleccionado);
   const totalBars = datosGrafico.length;
-  const barWidth = dias <= 7 ? 28 : dias <= 14 ? 16 : 7;
+  const barWidth = totalBars <= 7 ? 28 : totalBars <= 14 ? 16 : 7;
   const spacing = Math.floor((chartWidth - barWidth * totalBars) / (totalBars + 1));
 
   // Líneas guía Y (4 secciones)

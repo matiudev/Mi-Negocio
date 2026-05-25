@@ -17,6 +17,11 @@ export const useProductosStore = create(
           ],
         })),
 
+      editProducto: (id, datos) =>
+        set((state) => ({
+          productos: state.productos.map((p) => p.id === id ? { ...p, ...datos } : p),
+        })),
+
       removeProducto: (id) =>
         set((state) => ({
           productos: state.productos.filter((p) => p.id !== id),

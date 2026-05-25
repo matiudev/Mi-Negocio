@@ -13,6 +13,11 @@ export const useClientesStore = create(
       addCliente: (cliente) =>
         set((state) => ({ clientes: [...state.clientes, { ...cliente, id: state.clientes.length + 1 },] })),
 
+      editCliente: (id, datos) =>
+        set((state) => ({
+          clientes: state.clientes.map((c) => c.id === id ? { ...c, ...datos } : c),
+        })),
+
       removeCliente: (id) =>
         set((state) => ({
           clientes: state.clientes.filter((c) => c.id !== id),

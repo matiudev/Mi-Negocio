@@ -12,13 +12,20 @@ import { TopRankings } from "@/feature/analytics";
 
 const AnalisisScreen = () => {
   const { colors } = useTheme();
-  const [periodoSeleccionado, setPeriodoSeleccionado] = useState("30");
+  const [periodoSeleccionado, setPeriodoSeleccionado] = useState("mes");
   const ventas = useVentasStore((state) => state.getVentasOrdenadas());
 
   const ventasFiltradas = useMemo(() => {
-    const dias = parseInt(periodoSeleccionado);
-    const fechaLimite = new Date();
-    fechaLimite.setDate(fechaLimite.getDate() - dias);
+    const ahora = new Date();
+    let fechaLimite;
+    if (periodoSeleccionado === "semana") {
+      const diasDesdeElLunes = ahora.getDay() === 0 ? 6 : ahora.getDay() - 1;
+      fechaLimite = new Date(ahora);
+      fechaLimite.setDate(ahora.getDate() - diasDesdeElLunes);
+      fechaLimite.setHours(0, 0, 0, 0);
+    } else {
+      fechaLimite = new Date(ahora.getFullYear(), ahora.getMonth(), 1);
+    }
     return ventas.filter((v) => new Date(v.fecha) >= fechaLimite);
   }, [ventas, periodoSeleccionado]);
 

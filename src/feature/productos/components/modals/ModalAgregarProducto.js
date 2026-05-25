@@ -12,25 +12,26 @@ import { Campo } from "@/components/ui/CamposFormulario";
 import { useProductosStore } from "@/feature/productos/useProductosStore";
 
 
-const ModalAgregarProducto = ({ onClose }) => {
+const ModalAgregarProducto = ({ onClose, productoInicial = null }) => {
   const { colors } = useTheme();
+  const modoEdicion = productoInicial !== null;
 
-  const [nombre, setNombre] = useState("");
-  const [precio, setPrecio] = useState("");
+  const [nombre, setNombre] = useState(productoInicial?.nombre ?? "");
+  const [precio, setPrecio] = useState(productoInicial?.precio?.toString() ?? "");
   const [loading, setLoading] = useState(false);
 
   const handleGuardar = () => {
-    if (!nombre.trim() || !precio.trim()) {
-      return
+    if (!nombre.trim() || !precio.trim()) return;
+
+    if (modoEdicion) {
+      useProductosStore.getState().editProducto(productoInicial.id, { nombre, precio: parseInt(precio) });
+    } else {
+      useProductosStore.getState().addProducto({ nombre, precio: parseInt(precio) });
     }
-
-    const producto = {nombre: nombre, precio: parseInt(precio)}
-
-    useProductosStore.getState().addProducto(producto)
     onClose();
   };
 
-    const formularioValido = nombre.trim() !== "" && precio.trim() !== "";
+  const formularioValido = nombre.trim() !== "" && precio.trim() !== "";
 
 
   return (
@@ -77,7 +78,7 @@ const ModalAgregarProducto = ({ onClose }) => {
             className="text-xl font-semibold"
             style={{ color: colors.text }}
           >
-            Nuevo Producto
+            {modoEdicion ? "Editar Producto" : "Nuevo Producto"}
           </Text>
           <TouchableOpacity onPress={onClose}>
             <X color={colors.text} size={22} />
