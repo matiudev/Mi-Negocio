@@ -37,10 +37,12 @@ const ListarVentas = ({ venta, mostrarPago = false }) => {
 
         <View className="flex-1 gap-0.5">
           <View className="flex-row items-center justify-between">
-            <View className="flex-row items-center gap-2">
+            <View className="flex-row items-center gap-2 flex-1 mr-2">
               <Text
                 className="font-medium text-sm"
-                style={{ color: colors.text }}
+                style={{ color: colors.text, flexShrink: 1 }}
+                numberOfLines={1}
+                ellipsizeMode="tail"
               >
                 {producto.nombre}
               </Text>
