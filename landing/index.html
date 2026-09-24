@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Negocio · Gestioná tus ventas desde el celular</title>
+  <meta name="description" content="Mi Negocio es una app móvil para registrar ventas, productos y clientes, pensada para pequeños negocios y emprendedores. Funciona sin internet." />
+  <meta name="theme-color" content="#116760" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#inicio" class="brand">
+        <span class="brand__logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v1a3 3 0 0 0 6 0V9m0 0v1a3 3 0 0 0 6 0V9m0 0v1a3 3 0 0 0 6 0V9M5 13v7h14v-7M10 20v-4h4v4"/></svg>
+        </span>
+        Mi Negocio
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="#funciones">Funciones</a>
+        <a href="#analisis">Análisis</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#tecnologia">Tecnología</a>
+        <a href="#descargar" class="btn btn--primary btn--sm">Descargar</a>
+      </nav>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="inicio">
+      <div class="container hero__inner">
+        <div class="hero__text reveal">
+          <span class="pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+            Funciona sin internet
+          </span>
+          <h1>Tu negocio,<br /><span class="accent">en la palma de tu mano.</span></h1>
+          <p class="lead">
+            Registrá ventas, administrá productos y clientes, y mirá cómo crece tu negocio
+            con gráficos y rankings. Todo desde el celular, simple y sin complicaciones.
+          </p>
+          <div class="hero__cta">
+            <a href="#descargar" class="btn btn--primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Descargar app
+            </a>
+            <a href="#funciones" class="btn btn--ghost">Ver funciones</a>
+          </div>
+          <ul class="hero__stats">
+            <li><strong>100%</strong><span>Offline</span></li>
+            <li><strong>0</strong><span>Cuentas ni registros</span></li>
+            <li><strong>Gratis</strong><span>Para emprendedores</span></li>
+          </ul>
+        </div>
+
+        <!-- Mockup del teléfono: réplica del Dashboard de la app -->
+        <div class="hero__phone reveal">
+          <div class="phone">
+            <div class="phone__notch"></div>
+            <div class="phone__screen">
+              <div class="app-header">
+                <div>
+                  <small>Buen día</small>
+                  <strong>Mi Negocio</strong>
+                </div>
+                <span class="avatar">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+              </div>
+
+              <div class="app-total">
+                <small><span id="ventasCount">0</span> VENTAS TOTALES</small>
+                <strong>$<span id="ventasTotal">0</span></strong>
+                <span>Este mes</span>
+              </div>
+
+              <div class="app-actions">
+                <button class="app-btn app-btn--fill" id="demoVender" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  Vender
+                </button>
+                <button class="app-btn app-btn--soft" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>
+                  Producto
+                </button>
+              </div>
+
+              <div class="app-card">
+                <div class="app-card__head">
+                  <span>Actividad reciente</span>
+                  <a>Ver todo</a>
+                </div>
+                <ul class="app-list" id="demoList"></ul>
+              </div>
+
+              <nav class="app-tabs">
+                <span class="is-active">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                  Inicio
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16v5M16 14v7M20 10v11M22 3l-8.65 8.65a.5.5 0 0 1-.71 0l-3.29-3.3a.5.5 0 0 0-.7 0L2 15M4 18v3M8 14v7"/></svg>
+                  Análisis
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>
+                  Productos
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  Clientes
+                </span>
+              </nav>
+            </div>
+          </div>
+          <p class="phone__hint">Probá tocar <b>Vender</b> o marcar una venta como pagada 👆</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Problema / propuesta ===== -->
+    <section class="intro">
+      <div class="container intro__inner reveal">
+        <h2>Chau cuaderno, chau planilla.</h2>
+        <p>
+          <b>Mi Negocio</b> nació para los emprendedores que anotan sus ventas en un cuaderno, en notas del
+          celular o en una planilla que nunca terminan de ordenar. Una app pensada para que registrar una venta
+          te lleve segundos, y para que siempre sepas <b>cuánto vendiste, quién te debe y qué es lo que más sale</b>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Funciones ===== -->
+    <section class="section" id="funciones">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Funciones</span>
+          <h2>Todo lo que tu negocio necesita, nada que no.</h2>
+        </header>
+
+        <div class="features">
+          <article class="feature reveal">
+            <span class="feature__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            </span>
+            <h3>Dashboard</h3>
+            <p>El total vendido en el mes y tu actividad reciente de un vistazo, apenas abrís la app.</p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+            </span>
+            <h3>Ventas</h3>
+            <p>Vinculá cliente, producto, cantidad y fecha. El monto total se calcula solo.</p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+            </span>
+            <h3>Pagado o pendiente</h3>
+            <p>Marcá cada venta como pagada o pendiente y sabé siempre quién te debe.</p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg>
+            </span>
+            <h3>Productos</h3>
+            <p>Armá tu catálogo con nombre y precio. Editalo cuando quieras.</p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <h3>Clientes</h3>
+            <p>Tu cartera de clientes ordenada, lista para asociar a cada venta.</p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg>
+            </span>
+            <h3>Filtros</h3>
+            <p>Buscá en el resumen de ventas por cliente o por rango de fechas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Análisis (gráfico interactivo) ===== -->
+    <section class="section section--alt" id="analisis">
+      <div class="container split">
+        <div class="split__text reveal">
+          <span class="eyebrow">Análisis y rankings</span>
+          <h2>Entendé tu negocio con números claros.</h2>
+          <p>
+            Mirá tus ventas por día en la semana o en el mes, y descubrí cuáles son tus
+            productos estrella y tus mejores clientes.
+          </p>
+          <ul class="checks">
+            <li>Gráfico de ventas por día</li>
+            <li>Top 5 productos más vendidos</li>
+            <li>Top 5 clientes por monto</li>
+          </ul>
+        </div>
+
+        <div class="chart-card reveal">
+          <div class="chart-card__head">
+            <span>Ventas por día</span>
+            <div class="segmented" role="tablist">
+              <button class="is-active" data-periodo="semana" role="tab" type="button">Semana</button>
+              <button data-periodo="mes" role="tab" type="button">Mes</button>
+            </div>
+          </div>
+          <div class="chart" id="chart">
+            <div class="chart__y" id="chartY"></div>
+            <div class="chart__area">
+              <div class="chart__bars" id="chartBars"></div>
+              <div class="chart__labels" id="chartLabels"></div>
+            </div>
+          </div>
+
+          <div class="ranking">
+            <div class="ranking__head">
+              <span>Top productos</span>
+              <small>Unidades</small>
+            </div>
+            <ol id="ranking"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Cómo funciona ===== -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Cómo funciona</span>
+          <h2>Tres pasos y listo.</h2>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">1</span>
+            <h3>Cargá productos y clientes</h3>
+            <p>Agregá lo que vendés con su precio y las personas a las que les vendés.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">2</span>
+            <h3>Registrá cada venta</h3>
+            <p>Tocá <b>Vender</b>, elegí cliente y producto, poné la cantidad. El total se calcula solo.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">3</span>
+            <h3>Seguí tus resultados</h3>
+            <p>Cobrá lo pendiente, revisá el mes y mirá qué productos y clientes te rinden más.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Offline / privacidad ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="offline reveal">
+          <span class="offline__icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <div>
+            <h2>Tus datos son tuyos.</h2>
+            <p>
+              Todo se guarda localmente en tu celular. No necesitás internet, ni crear una cuenta,
+              ni depender de un servidor externo. Abrís la app y empezás a vender.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tecnología ===== -->
+    <section class="section section--alt" id="tecnologia">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Tecnología</span>
+          <h2>Hecha con un stack moderno.</h2>
+          <p>Una app nativa construida con herramientas actuales del ecosistema React.</p>
+        </header>
+        <ul class="stack reveal">
+          <li>React Native</li>
+          <li>Expo</li>
+          <li>Zustand</li>
+          <li>AsyncStorage</li>
+          <li>React Navigation</li>
+          <li>NativeWind</li>
+          <li>React Native Paper</li>
+          <li>React Native SVG</li>
+          <li>Lucide Icons</li>
+          <li>Reanimated</li>
+          <li>EAS Build</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CTA final ===== -->
+    <section class="cta" id="descargar">
+      <div class="container cta__inner reveal">
+        <h2>Empezá a ordenar tu negocio hoy.</h2>
+        <p>Disponible para Android. Descargala, cargá tu primer producto y registrá tu primera venta en menos de un minuto.</p>
+        <div class="hero__cta">
+          <a href="https://github.com/matiudev/Mi-Negocio" class="btn btn--light" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Descargar para Android
+          </a>
+          <a href="https://github.com/matiudev/Mi-Negocio" class="btn btn--outline-light" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            Ver en GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#inicio" class="brand">
+        <span class="brand__logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v1a3 3 0 0 0 6 0V9m0 0v1a3 3 0 0 0 6 0V9m0 0v1a3 3 0 0 0 6 0V9M5 13v7h14v-7M10 20v-4h4v4"/></svg>
+        </span>
+        Mi Negocio
+      </a>
+      <p>© <span id="year"></span> Mi Negocio · Desarrollado por <a href="https://github.com/matiudev" target="_blank" rel="noopener">matiudev</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
