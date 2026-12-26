@@ -58,6 +58,9 @@ h3 { font-size: 1.1rem; font-weight: 600; }
 .accent { color: var(--primary); }
 
 /* ---------- Botones ---------- */
+/* Botones de descarga ocultos: quitar "hidden" en el HTML cuando haya link */
+[hidden] { display: none !important; }
+
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 14px 22px;
